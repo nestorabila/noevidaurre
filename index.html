@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorpresa para Noelia</title>
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body {
+  overflow-x: hidden;
+  background: linear-gradient(to bottom right, #fffdf8, #fbefff, #fff5f8);
+  font-family: 'Segoe UI', sans-serif;
+  color: #444;
+}
+
+/* 🦋 Mariposas */
+.butterfly {
+  position: fixed;
+  font-size: 20px;
+  animation: floatButterfly 14s linear infinite;
+  opacity: 0.5;
+}
+
+@keyframes floatButterfly {
+  0% { transform: translateY(100vh) translateX(0); }
+  100% { transform: translateY(-120vh) translateX(60px); }
+}
+
+/* ✨ Luz rosada expansión */
+@keyframes expandLight {
+  0% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1.5); opacity: 0.4; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+
+.light-effect {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(255,105,180,0.45), transparent 70%);
+  border-radius: 50%;
+  animation: expandLight 1.6s ease forwards;
+}
+
+/* 🌸 Foto PRO */
+.photoEffect {
+  transition: all 1.5s ease;
+  transform: scale(0.8);
+  opacity: 0;
+}
+
+.photoEffect.show {
+  transform: scale(1);
+  opacity: 1;
+  box-shadow: 0 0 40px rgba(255,105,180,0.4);
+}
+
+.photo-border {
+  padding: 6px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff9ecf, #ff6fa5, #ffc2de);
+}
+
+/* ✨ Mensaje */
+.message {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1.5s ease;
+}
+
+.message.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 🌷 Tarjetas PRO */
+.card {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1.2s ease;
+}
+
+.card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card {
+  background: linear-gradient(135deg, #ffe6f2, #ffd6eb);
+  border-radius: 22px;
+  padding: 26px;
+  box-shadow: 
+    0 8px 25px rgba(255,105,180,0.15),
+    inset 0 0 10px rgba(255,255,255,0.6);
+  color: #a64d79;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.card:hover {
+  transform: translateY(-6px) scale(1.04);
+  box-shadow: 
+    0 15px 40px rgba(255,105,180,0.25),
+    inset 0 0 15px rgba(255,255,255,0.8);
+}
+</style>
+</head>
+
+<body class="min-h-screen flex flex-col items-center justify-center text-center px-6">
+
+<!-- 🦋 Mariposas -->
+<div class="butterfly left-10">🦋</div>
+<div class="butterfly left-1/2" style="animation-delay:4s;">🦋</div>
+<div class="butterfly right-10" style="animation-delay:8s;">🦋</div>
+
+<h1 class="text-4xl md:text-6xl font-light mb-6 tracking-wide text-gray-700">
+Noelia Vidaurre
+</h1>
+
+<p class="text-gray-500 mb-8 max-w-lg">
+Algunas personas simplemente cambian la atmósfera cuando aparecen...
+</p>
+
+<button onclick="iniciarSorpresa()"
+class="px-8 py-3 bg-pink-400 text-white rounded-full shadow-lg hover:bg-pink-500 transition duration-300">
+Descubrir sorpresa
+</button>
+
+<!-- Overlay -->
+<div id="overlay" class="fixed inset-0 bg-white bg-opacity-95 backdrop-blur-md hidden flex flex-col items-center justify-start px-6 overflow-y-auto pt-32 pb-20">
+
+  <div id="light" class="hidden light-effect"></div>
+
+  <!-- 🌸 Foto con borde degradado -->
+  <div class="photo-border hidden" id="fotoContainer">
+    <img id="foto"
+    src="assets/noe.jpeg"
+    class="photoEffect w-64 h-64 object-cover rounded-full">
+  </div>
+
+  <!-- Mensaje -->
+  <div id="mensaje" class="message max-w-xl text-gray-600 mb-12 mt-10">
+
+    <h2 class="text-2xl mb-4 font-light text-pink-500 tracking-wide">
+      Para ti
+    </h2>
+
+    <p class="leading-relaxed">
+      No todo lo especial necesita exageración.
+      A veces basta un instante, una presencia,
+      una mirada que cambia el ritmo del día.
+      Esta pequeña creación es solo un reflejo
+      de lo que inspiras sin darte cuenta.
+    </p>
+
+  </div>
+
+  <!-- 🌷 Tarjetas -->
+  <div id="tarjetas" class="grid md:grid-cols-2 gap-6 max-w-3xl w-full mb-16">
+
+    <div class="card">Te quiero.</div>
+    <div class="card">Tu presencia ilumina.</div>
+    <div class="card">Eres inspiración constante.</div>
+    <div class="card">Siempre especial.</div>
+
+  </div>
+
+  <!-- Firma -->
+  <div id="firma" class="opacity-0 transition-all duration-1500 text-center">
+
+    <p class="text-gray-500 text-sm tracking-widest">
+      De parte de
+    </p>
+
+    <p class="text-pink-500 text-xl font-light tracking-wide mt-2 mb-6">
+      NéstorAbila
+    </p>
+
+    <button onclick="volverInicio()"
+    class="px-6 py-2 border border-pink-300 text-pink-500 rounded-full hover:bg-pink-100 transition duration-300">
+      Volver atrás
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+
+function iniciarSorpresa() {
+
+  const overlay = document.getElementById("overlay");
+  const light = document.getElementById("light");
+  const foto = document.getElementById("foto");
+  const fotoContainer = document.getElementById("fotoContainer");
+  const mensaje = document.getElementById("mensaje");
+  const cards = document.querySelectorAll(".card");
+  const firma = document.getElementById("firma");
+
+  overlay.classList.remove("hidden");
+  light.classList.remove("hidden");
+
+  setTimeout(() => {
+    fotoContainer.classList.remove("hidden");
+    foto.classList.add("show");
+
+    setTimeout(() => {
+      mensaje.classList.add("show");
+
+      setTimeout(() => {
+        cards.forEach((card, index) => {
+          setTimeout(() => {
+            card.classList.add("show");
+          }, index * 300);
+        });
+
+        setTimeout(() => {
+          firma.classList.remove("opacity-0");
+        }, 1500);
+
+      }, 800);
+
+    }, 1200);
+
+  }, 800);
+}
+
+function volverInicio() {
+  document.getElementById("overlay").classList.add("hidden");
+  document.getElementById("foto").classList.remove("show");
+  document.getElementById("mensaje").classList.remove("show");
+  document.querySelectorAll(".card").forEach(card => card.classList.remove("show"));
+  document.getElementById("firma").classList.add("opacity-0");
+}
+
+</script>
+
+</body>
+</html>
